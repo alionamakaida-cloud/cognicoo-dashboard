@@ -206,11 +206,11 @@ h1{font-size:20px;font-weight:700;letter-spacing:-.3px;color:#0f172a}
 
 <script>
 const WORKER_URL = 'https://cognicoo-notion-proxy.alionamakaida.workers.dev/';
-const TEAM = ['Андрій', 'Альона', 'Таня'];
-const TEAM_LABEL = {'Андрій':'Андрій', 'Альона':'Альона', 'Таня':'Таня (проєктна робота)'};
-const TCOLOR = {'Андрій': '#6366f1', 'Таня': '#10b981', 'Альона': '#ec4899'};
-const TBAR = {'Андрій': '#a5b4fc', 'Таня': '#6ee7b7', 'Альона': '#f9a8d4'};
-const TBAR_DARK = {'Андрій': '#818cf8', 'Таня': '#34d399', 'Альона': '#f472b6'};
+const TEAM = ['Андрій', 'Альона', 'Таня', 'Єгор'];
+const TEAM_LABEL = {'Андрій':'Андрій', 'Альона':'Альона', 'Таня':'Таня (проєктна робота)', 'Єгор':'Єгор'};
+const TCOLOR = {'Андрій': '#6366f1', 'Таня': '#10b981', 'Альона': '#ec4899', 'Єгор': '#f59e0b'};
+const TBAR = {'Андрій': '#a5b4fc', 'Таня': '#6ee7b7', 'Альона': '#f9a8d4', 'Єгор': '#fcd34d'};
+const TBAR_DARK = {'Андрій': '#818cf8', 'Таня': '#34d399', 'Альона': '#f472b6', 'Єгор': '#fbbf24'};
 const STATUS_ORDER = ['Backlog', 'in process', 'Перевірка', 'Відправлено', 'Approval', 'Підтверджено', 'Done all'];
 const STATUS_UA = {'Backlog':'Запит','in process':'В роботі','Перевірка':'Перевірка','Відправлено':'Відправлено','Approval':'Погодження','Підтверджено':'Підтверджено','Done all':'Виконано'};
 const STATUS_CLR = {'Backlog':'#94a3b8','in process':'#6366f1','Перевірка':'#f59e0b','Відправлено':'#8b5cf6','Approval':'#ea580c','Підтверджено':'#22c55e','Done all':'#10b981'};
@@ -275,7 +275,7 @@ async function loadData() {
       const r = await fetch(WORKER_URL);
       if (r.ok) {
         const d = await r.json();
-        const NAMES = {'Алена Макайда':'Альона','Alena Makaida':'Альона','Andrii Suslenko':'Андрій','Tanya Telegina':'Таня'};
+        const NAMES = {'Алена Макайда':'Альона','Alena Makaida':'Альона','Andrii Suslenko':'Андрій','Tanya Telegina':'Таня','Egor Korenkov':'Єгор'};
         const STATUS_MAP = {'in process (internal)':'in process','В роботі (external)':'in process','Перевірка (ext)':'Перевірка','Відправлено (ext)':'Відправлено','Approval (int)':'Approval','Підтверджено (ext)':'Підтверджено','Done all (int)':'Done all'};
         allTasks = (d.tasks || []).map(t => {
           const team = t.team.map(n => NAMES[n] || n);
